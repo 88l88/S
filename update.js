@@ -36,8 +36,8 @@ function updateContent(oldContent, latest, nday, hasNday) {
 
   const hasLatest = latest && new RegExp(`\\[\\s*['"]${latest.date}['"]\\s*,`).test(updated);
   if (latest && !hasLatest) {
-    const m = updated.match(/var\s+lotto\s*=\s*\[/);
-    if (!m) throw new Error('找不到 var lotto = [');
+    const m = updated.match(/var\s+S\s*=\s*\[/);
+    if (!m) throw new Error('找不到 var S = [');
     const newRow = `['${latest.date}',[${latest.balls.map((b) => `'${b}'`).join(',')}]],`;
     const pos = m.index + m[0].length;
     updated = updated.slice(0, pos) + '\n' + newRow + '\n' + updated.slice(pos).replace(/^\r?\n/, '');
@@ -45,7 +45,7 @@ function updateContent(oldContent, latest, nday, hasNday) {
   }
 
   if (hasNday && nday) {
-    const ndayRe = /(var\s+Nday\s*=\s*)['"][^'"]*['"]/;
+    const ndayRe = /(var\s+D\s*=\s*)['"][^'"]*['"]/;
     if (ndayRe.test(updated)) {
       const next = updated.replace(ndayRe, `$1'${nday}'`);
       if (next !== updated) {
