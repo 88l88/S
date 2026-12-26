@@ -4,10 +4,9 @@ const PILIO_URL = 'https://www.pilio.idv.tw/lto539/list.asp';
 const GH_TOKEN = process.env.GH_TOKEN;
 
 const TARGETS = [
-  { owner: '88l88', repo: '888', path: 'lotto.js', hasNday: false },
-  { owner: '88ll88', repo: '888', path: 'lotto.js', hasNday: false },
-  { owner: '8lll8', repo: '888', path: 'lotto.js', hasNday: false },
-  { owner: '8lll8', repo: '539', path: 'lotto.js', hasNday: true },
+  { owner: '88l88',  repo: 'S', path: 'S.js', hasNday: true },
+  { owner: '88ll88', repo: 'S', path: 'S.js', hasNday: false},
+  { owner: '8lll8',  repo: 'S', path: 'S.js', hasNday: false},
 ];
 
 function getTodayTaipei() {
